@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <!-- Giúp trang hiển thị theo chiều rộng thật của điện thoại. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashPro - Ý kiến khách hàng</title>
+  <!-- Tích hợp Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="icon" type="image/png" sizes="192x192" href="./image/android-chrome-192x192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-brand-color">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="main.html">🏸 SmashPro</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu mở rộng từ breakpoint lg; nhỏ hơn thì nút toggler đóng/mở vùng navMenu. -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav">
+          <a class="nav-link" href="main.html">Trang chủ</a>
+
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Danh mục</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="main.html#vot">Vợt cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#giay">Giày cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#cau">Cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#phukien">Phụ kiện</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Giới thiệu</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">Giới thiệu sản phẩm</a></li>
+              <li><a class="dropdown-item" href="personal.html">Giới thiệu bản thân</a></li>
+            </ul>
+          </div>
+
+          <a class="nav-link active" href="feedback.html">Ý kiến khách hàng</a>
+        </div>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="login.html">Đăng xuất </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-content">
+  <div class="container py-5">
+    <h1 class="text-center text-brand fw-bold mb-5 hover-title">Ý kiến khách hàng</h1>
+    <!-- Hai cột form/ý kiến xếp cạnh nhau từ md trở lên, xếp dọc trên màn nhỏ. -->
+    <div class="row g-5">
+      <div class="col-md-5">
+        <div class="card">
+          <div class="card-header card-header-brand text-center">
+            <h4 class="mb-0">Gửi ý kiến của bạn</h4>
+          </div>
+          <div class="card-body">
+            <!-- required và minlength chặn góp ý thiếu trường hoặc quá ngắn. -->
+            <form id="feedback-form" class="needs-validation" novalidate>
+
+              <div class="mb-3">
+                <label for="fullname" class="form-label">Họ và tên</label>
+                <input id="fullname" name="fullname" type="text" class="form-control" placeholder="Nhập họ và tên của bạn" required autocomplete="name">
+                <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="Nhập email của bạn" required autocomplete="email">
+                <div class="invalid-feedback">Vui lòng nhập email hợp lệ để nhận xác minh.</div>
+                <div class="form-text">Một email xác minh sẽ được gửi tới địa chỉ này để đảm bảo ý kiến là thật.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="rating" class="form-label">Đánh giá</label>
+                <select id="rating" name="rating" class="form-select" required>
+                  <option value="" selected disabled>Chọn số sao</option>
+                  <option value="5">⭐⭐⭐⭐⭐ - Rất hài lòng</option>
+                  <option value="4">⭐⭐⭐⭐ - Hài lòng</option>
+                  <option value="3">⭐⭐⭐ - Bình thường</option>
+                  <option value="2">⭐⭐ - Chưa hài lòng</option>
+                  <option value="1">⭐ - Rất không hài lòng</option>
+                </select>
+                <div class="invalid-feedback">Vui lòng chọn mức đánh giá.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="message" class="form-label">Nội dung ý kiến</label>
+                <textarea id="message" name="message" class="form-control" rows="4" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm/dịch vụ..." required minlength="10"></textarea>
+                <div class="invalid-feedback">Nội dung cần ít nhất 10 ký tự.</div>
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100">Gửi ý kiến</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <h4 class="mb-4">Ý kiến gần đây</h4>
+
+        <div id="feedback-list">
+          <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h6 class="card-title mb-1">Trần Minh Khôi</h6>
+              <span class="text-brand">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p class="card-text text-muted small mb-2">Đã xác minh email</p>
+            <p class="card-text">Vợt Astrox Kurenai đánh rất đầm tay, giao hàng nhanh, đóng gói cẩn thận. Sẽ ủng hộ tiếp!</p>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h6 class="card-title mb-1">Lê Thị Hồng Nhung</h6>
+              <span class="text-brand">⭐⭐⭐⭐</span>
+            </div>
+            <p class="card-text text-muted small mb-2">Đã xác minh email</p>
+            <p class="card-text">Giày Victor A960 êm chân, bám sân tốt. Giá hơi cao nhưng chất lượng xứng đáng.</p>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h6 class="card-title mb-1">Phạm Anh Tuấn</h6>
+              <span class="text-brand">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p class="card-text text-muted small mb-2">Đã xác minh email</p>
+            <p class="card-text">Tư vấn nhiệt tình, chọn đúng vợt phù hợp lối đánh của mình. Cảm ơn shop nhiều!</p>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer-brand text-center py-3">
+    <p class="mb-0">&copy; 2026 SmashPro - Dụng cụ cầu lông chính hãng</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+      // Chỉ chặn form không hợp lệ; email xác minh và lưu góp ý cần backend mới hoạt động.
+        function validateForm() 
+        {
+            const forms = document.querySelectorAll('.needs-validation')
+            forms.forEach(function(form)
+            {
+                // Chặn góp ý thiếu/sai dữ liệu; khi hợp lệ form vẫn submit GET trong bản demo.
+                form.addEventListener('submit', function (event) 
+                {
+                    if (!form.checkValidity())
+                    { 
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }
+                )
+            }
+            )
+        } validateForm()
+    </script>
+</body>
+</html>

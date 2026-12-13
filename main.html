@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <!-- Cho Bootstrap dùng đúng chiều rộng màn hình trên điện thoại. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashPro - Trang chủ</title>
+  <!-- Tích hợp Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="icon" type="image/png" sizes="192x192" href="./image/android-chrome-192x192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-brand-color">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="main.html">🏸 SmashPro</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu mở rộng từ breakpoint lg; nhỏ hơn thì nút toggler đóng/mở vùng navMenu. -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav">
+          <a class="nav-link active" href="main.html">Trang chủ</a>
+
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Danh mục</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="main.html#vot">Vợt cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#giay">Giày cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#cau">Cầu lông</a></li>
+              <li><a class="dropdown-item" href="main.html#phukien">Phụ kiện</a></li>
+            </ul>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Giới thiệu</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">Giới thiệu sản phẩm</a></li>
+              <li><a class="dropdown-item" href="personal.html">Giới thiệu bản thân</a></li>
+            </ul>
+          </div>
+
+          <a class="nav-link" href="feedback.html">Ý kiến khách hàng</a>
+        </div>
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="login.html">Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-content">
+  <div class="text-center py-5">
+    <h1 class="fw-bold text-brand hover-title">Dụng Cụ Cầu Lông Chính Hãng</h1>
+    <p class="lead">Vợt, giày, cầu, phụ kiện Yonex chính hãng - giá tốt nhất thị trường</p>
+  </div>
+
+  <!-- Mỗi nhóm id là đích menu; col-md-3 xếp 4 card trên desktop và tự xuống dòng trên mobile. -->
+  <div class="container mb-5" id="vot">
+    <h2 class="text-brand fw-bold mb-4 hover-title">Vợt cầu lông</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/navy.webp" class="card-img-top zoomable" alt="Yonex Astrox 100ZZ Dark Navy" data-bs-toggle="modal" data-bs-target="#zoom-navy">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Yonex Astrox 100ZZ Dark Navy</h6>
+            <p class="card-text text-brand fw-bold">4.650.000 ₫</p>
+            <div class="mt-auto">
+              <a href="navy.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/kurenai.webp" class="card-img-top zoomable" alt="Yonex Astrox 100ZZ Kurenai" data-bs-toggle="modal" data-bs-target="#zoom-kurenai">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Yonex Astrox 100ZZ Kurenai</h6>
+            <p class="card-text text-brand fw-bold">5.429.000 ₫</p>
+            <div class="mt-auto">
+              <a href="kurenai.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/va.webp" class="card-img-top zoomable" alt="Yonex Astrox 100ZZ VA" data-bs-toggle="modal" data-bs-target="#zoom-va">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Yonex Astrox 100ZZ VA</h6>
+            <p class="card-text text-brand fw-bold">5.599.000 ₫</p>
+            <div class="mt-auto">
+              <a href="va.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/nanoflare_800.webp" class="card-img-top zoomable" alt="Yonex Nanoflare 800" data-bs-toggle="modal" data-bs-target="#zoom-nanoflare">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Yonex Nanoflare 800</h6>
+            <p class="card-text text-brand fw-bold">4.990.000 ₫</p>
+            <div class="mt-auto">
+              <a href="nanoflare_800.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5" id="giay">
+    <h2 class="text-brand fw-bold mb-4 hover-title">Giày cầu lông</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/giay_power.webp" class="card-img-top zoomable" alt="Giày Yonex Power Cushion Comfort Z3" data-bs-toggle="modal" data-bs-target="#zoom-giaypower">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Giày Yonex Power Cushion Comfort Z3</h6>
+            <p class="card-text text-brand fw-bold">2.350.000 ₫</p>
+            <div class="mt-auto">
+              <a href="comfort_Z3.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/giay_victor.webp" class="card-img-top zoomable" alt="Giày Victor A960" data-bs-toggle="modal" data-bs-target="#zoom-giayvictor">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Giày Victor A960</h6>
+            <p class="card-text text-brand fw-bold">2.100.000 ₫</p>
+            <div class="mt-auto">
+              <a href="victor_A960.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5" id="cau">
+    <h2 class="text-brand fw-bold mb-4 hover-title">Cầu lông</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/ong_cau_long.webp" class="card-img-top zoomable" alt="Ống cầu lông Yonex Mavis 350" data-bs-toggle="modal" data-bs-target="#zoom-mavis">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Ống cầu lông Yonex Mavis 350</h6>
+            <p class="card-text text-brand fw-bold">230.000 ₫</p>
+            <div class="mt-auto">
+              <a href="mavis_350.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/ong-cau-long-yonex-as40.webp" class="card-img-top zoomable" alt="Ống cầu lông Yonex AS40" data-bs-toggle="modal" data-bs-target="#zoom-as40">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Ống cầu lông Yonex AS40</h6>
+            <p class="card-text text-brand fw-bold">1.700.000 ₫</p>
+            <div class="mt-auto">
+              <a href="yonex_AS40.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5" id="phukien">
+    <h2 class="text-brand fw-bold mb-4 hover-title">Phụ kiện</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/tui-cau-long.webp" class="card-img-top zoomable" alt="Túi vợt Yonex Team Bag" data-bs-toggle="modal" data-bs-target="#zoom-tui">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Túi cầu lông Yonex BA02531VEX - Steel Gray</h6>
+            <p class="card-text text-brand fw-bold">890.000 ₫</p>
+            <div class="mt-auto">
+              <a href="Yonex_BA02531VEX%20-%20Steel_Gray.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/BG65_TI.webp" class="card-img-top zoomable" alt="Cước đan vợt Yonex BG65" data-bs-toggle="modal" data-bs-target="#zoom-bg65">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Cước đan vợt Yonex BG65 Titanium-JP</h6>
+            <p class="card-text text-brand fw-bold">150.000 ₫</p>
+            <div class="mt-auto">
+              <a href="BG65_Ti.html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img src="./image/quan_can_vai.webp" class="card-img-top zoomable" alt="Quấn cán vợt Yonex Towel Grip" data-bs-toggle="modal" data-bs-target="#zoom-towelgrip">
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="card-title" style="min-height: 48px;">Quấn cán Yonex AC 402 EX (vải)</h6>
+            <p class="card-text text-brand fw-bold">45.000 ₫</p>
+            <div class="mt-auto">
+              <a href="AC402_EX(V%E1%BA%A3i).html" class="btn btn-outline-secondary btn-sm">Xem chi tiết</a>
+              <button class="btn btn-brand btn-sm">Mua</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mỗi data-bs-target phía trên phải khớp id modal của đúng ảnh. -->
+  <div class="modal fade modal-img-zoom" id="zoom-navy" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/navy.webp" alt="Yonex Astrox 100ZZ Dark Navy" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-kurenai" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/kurenai.webp" alt="Yonex Astrox 100ZZ Kurenai" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-va" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/va.webp" alt="Yonex Astrox 100ZZ VA" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-nanoflare" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/nanoflare_800.webp" alt="Yonex Nanoflare 800" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-giaypower" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/giay_power.webp" alt="Giày Yonex Power Cushion Comfort Z3" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-giayvictor" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/giay_victor.webp" alt="Giày Victor A960" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-mavis" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/ong_cau_long.webp" alt="Ống cầu lông Yonex Mavis 350" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-as40" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/ong-cau-long-yonex-as40.webp" alt="Ống cầu lông Yonex AS40" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-tui" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/tui-cau-long.webp" alt="Túi vợt Yonex Team Bag" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-bg65" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/BG65_TI.webp" alt="Cước đan vợt Yonex BG65" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-img-zoom" id="zoom-towelgrip" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body">
+          <img src="./image/quan_can_vai.webp" alt="Quấn cán vợt Yonex Towel Grip" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="footer-brand text-center py-3">
+    <p class="mb-0">&copy; 2026 SmashPro - Dụng cụ cầu lông chính hãng</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

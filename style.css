@@ -1,0 +1,169 @@
+:root {
+  --brand-primary: rgb(11, 94, 74);
+  --brand-primary-dark: #084738;
+  --brand-accent: #FF9800;
+  --brand-accent-dark: rgb(230, 130, 0);
+}
+
+html, body {
+  height: 100%;
+}
+/* Flex theo cột; kết hợp flex-grow của .page-content để footer xuống đáy ở trang ngắn. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* chiều cao tối thiểu bằng chiều cao khung nhìn. */
+  margin: 0;
+  /* cho phần nội dung chính chiếm không gian còn lại khi cần. */
+}
+
+/* Đẩy footer xuống đáy khi trang có ít nội dung. */
+.page-content {
+  flex: 1 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* @keyframes và animation: định nghĩa một chuỗi trạng thái hoạt ảnh theo thời gian. */
+/* Tạo hiệu ứng nội dung hiện nhẹ từ dưới lên khi mở trang. */
+@keyframes fadeIn {
+  /* Bắt đầu: nội dung trong suốt và nằm thấp hơn vị trí cuối 8px. */
+  from { opacity: 0; transform: translateY(8px); }
+  /* Kết thúc: hiện rõ hoàn toàn và trượt về đúng vị trí ban đầu. */
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover nâng card lên lớp trên; title đổi màu theo card để tạo phản hồi trực quan. */
+.card {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease; 
+  /* làm thay đổi giao diện mượt hơn. */
+}
+.card:hover {
+  transform: translateY(-6px);
+  /* dịch thẻ lên 6 pixel. */
+  z-index: 2;
+  /* đưa thẻ lên lớp hiển thị cao hơn khi phù hợp. */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  /* tạo bóng đổ. */
+}
+
+.card-title {
+  transition: color 0.2s ease;
+}
+.card:hover .card-title {
+  color: var(--brand-accent);
+}
+
+.hover-title {
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+.hover-title:hover {
+  color: var(--brand-accent) !important;
+  text-decoration: underline;
+}
+
+/* Ảnh có thể phóng khi hover; transition làm hiệu ứng scale diễn ra mượt. */
+.card-img-top {
+  overflow: hidden;
+  border-radius: inherit;
+  display: block;
+}
+.zoomable {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  display: block;
+}
+.zoomable:hover {
+  transform: scale(1.04);
+}
+
+/* Bỏ nền mặc định của Bootstrap để modal chỉ tập trung vào ảnh phóng to. */
+.modal-img-zoom .modal-content {
+  background: transparent;
+  border: none;
+}
+.modal-img-zoom .modal-body {
+  padding: 0;
+}
+.modal-img-zoom img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Các biến màu thương hiệu được dùng lại trên navbar, chữ và nút. */
+.navbar-brand-color {
+  background-color: var(--brand-primary);
+}
+.navbar-brand-color .dropdown-item:hover {
+  background-color: #f5f5f5;
+  color: var(--brand-accent-dark);
+}
+
+.text-brand {
+  color: var(--brand-primary) !important;
+}
+
+.btn-brand {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-brand:hover {
+  background-color: var(--brand-accent-dark);
+  border-color: var(--brand-accent-dark);
+  color: #ffffff;
+}
+/* focus-visible giữ viền nhận biết khi điều hướng bằng bàn phím. */
+.btn-brand:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.25);
+}
+/* :has() bắt trạng thái focus ở nút mua; đặt toast trên body để hover transform của card không kéo nó lệch theo. */
+body:has(button.btn-brand:not([type]):focus)::after {
+  /* Escape giữ nguyên dấu tiếng Việt nếu stylesheet bị đọc sai encoding. */
+  /* ::after : tạo nội dung giả bằng CSS. */
+  content: "Mua h\00E0ng th\00E0nh c\00F4ng!";
+  position: fixed;
+  /* position: fixed đặt thông báo theo khung nhìn trình duyệt. */
+  right: 16px;
+  bottom: 16px;
+  z-index: 10003;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-left: 4px solid #198754;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  color: #212529;
+  pointer-events: none;
+  animation: buy-toast 2.8s ease both;
+}
+
+/* Toast xuất hiện, đứng yên một lúc rồi tự mờ đi trong tổng thời gian 2.8 giây. */
+@keyframes buy-toast {
+  /* Mốc 0%: ẩn toast và đặt thấp xuống để tạo cảm giác trượt lên. */
+  0% { opacity: 0; transform: translateY(12px); }
+  /* Từ 12% đến 78%: toast hiện rõ và giữ nguyên vị trí để người dùng kịp đọc. */
+  12%, 78% { opacity: 1; transform: translateY(0); }
+  /* Mốc 100%: làm toast trong suốt và dịch xuống nhẹ trước khi animation kết thúc. */
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+.auth-card {
+  max-width: 380px;
+  width: 100%;
+}
+
+.card-header-brand {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.footer-brand {
+  background-color: var(--brand-primary-dark);
+  color: #ffffff;
+}
